@@ -45,7 +45,7 @@ HH.drawHud = function drawHud(g, st) {
   const barX = 640 - barW / 2;
   HH.rrect(g, barX, 47, barW, 10, 5, 'rgba(245,236,215,0.22)');
   HH.rrect(g, barX, 47, barW * frac, 10, 5, urgent ? '#ff5040' : frac > 0.5 ? '#7fb069' : '#f2b33d');
-  const blinkOff = urgent && Math.floor(st.t * 2.4) % 2 === 1;
+  const blinkOff = urgent && Math.floor(st.t * 2.4 + 0.5) % 2 === 1;
   HH.text(g, `${Math.ceil(st.timeLeft)}s`, 640 + barW / 2 + 40, 51, 28, urgent ? (blinkOff ? '#7a2a20' : '#ff5040') : '#f7f1de', 'center', 800);
 
   HH.text(g, `Score ${st.totalScore + st.huntScore}`, 1006, 20, 21, '#f7f1de', 'center', 800);

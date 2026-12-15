@@ -99,8 +99,8 @@ HH.drawHintRing = function drawHintRing(g, x, y, r, t) {
   g.lineDashOffset = 0;
   // Label pill above the ring, clamped inside the panel so it never
   // covers scene signage or slides off the frame.
-  let ly = y - R - 16;
-  if (ly < 16) ly = y + R + 16;
+  let ly = y - R - 12;
+  if (ly < 16) ly = y + R + 12;
   const lx = Math.max(44, Math.min(572, x));
   HH.rrect(g, lx - 34, ly - 11, 68, 22, 7, 'rgba(10,40,50,0.88)');
   g.strokeStyle = '#35e0e6';
