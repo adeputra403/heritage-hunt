@@ -8,6 +8,51 @@ HH.paint = {};
 
 const SKIN = ['#f2c79b', '#e0a878', '#c98a5a', '#a96f42'];
 
+function personFace(g, x, cy, s) {
+  HH.circle(g, x - 4 * s, cy - 1 * s, 1.5 * s, '#2e2018');
+  HH.circle(g, x + 4 * s, cy - 1 * s, 1.5 * s, '#2e2018');
+  g.beginPath();
+  g.arc(x, cy + 2 * s, 3.8 * s, Math.PI * 0.15, Math.PI * 0.85);
+  g.strokeStyle = '#2e2018';
+  g.lineWidth = 1.5 * s;
+  g.stroke();
+}
+
+function personHeadTop(g, o, x, hy, s) {
+  if (o.hat) {
+    const style = o.hatStyle || ['sun', 'peci', 'cap'][Math.abs(Math.round(o.x || 0)) % 3];
+    if (style === 'peci') {
+      HH.box(g, x - 9 * s, hy - 14 * s, 18 * s, 10 * s, o.hat);
+      HH.line(g, x - 9 * s, hy - 14 * s, x + 9 * s, hy - 14 * s, 'rgba(255,255,255,0.35)', 1.6 * s);
+    } else if (style === 'cap') {
+      g.beginPath();
+      g.arc(x, hy - 3 * s, 10.5 * s, Math.PI, Math.PI * 2);
+      g.closePath();
+      g.fillStyle = o.hat;
+      g.fill();
+      g.strokeStyle = HH.INK;
+      g.lineWidth = 1.8 * s;
+      g.stroke();
+      HH.ellipse(g, x + 11 * s, hy - 3 * s, 7 * s, 2.4 * s, o.hat, true);
+    } else {
+      HH.ellipse(g, x, hy - 6 * s, 16 * s, 5 * s, o.hat, true);
+      HH.box(g, x - 9 * s, hy - 16 * s, 18 * s, 10 * s, o.hat);
+    }
+  } else if (!o.scarf) {
+    g.beginPath();
+    g.arc(x, hy - 1 * s, 11 * s, Math.PI * 1.02, Math.PI * 1.98);
+    g.closePath();
+    g.fillStyle = '#2e2018';
+    g.fill();
+    if (o.skirt) HH.circle(g, x + 10 * s, hy - 7 * s, 4 * s, '#2e2018', true);
+  }
+}
+
+function personArm(g, x1, y1, x2, y2, skin, s) {
+  HH.line(g, x1, y1, x2, y2, HH.INK, 8.6 * s);
+  HH.line(g, x1, y1, x2, y2, skin, 5.6 * s);
+}
+
 HH.paint.person = function person(g, o, t) {
   const s = o.s || 1;
   const x = o.x;
@@ -20,16 +65,22 @@ HH.paint.person = function person(g, o, t) {
   if (o.pose === 'sit') {
     HH.box(g, x - 16 * s, y - 18 * s, 32 * s, 18 * s, pants);
     HH.box(g, x - 13 * s, y - 46 * s, 26 * s, 30 * s, shirt);
-    HH.line(g, x - 13 * s, y - 40 * s, x - 24 * s, y - 22 * s, skin, 6 * s);
-    HH.line(g, x + 13 * s, y - 40 * s, x + 24 * s, y - 22 * s, skin, 6 * s);
+    personArm(g, x - 13 * s, y - 40 * s, x - 24 * s, y - 22 * s, skin, s);
+    personArm(g, x + 13 * s, y - 40 * s, x + 24 * s, y - 22 * s, skin, s);
     HH.circle(g, x, y - 56 * s, 11 * s, skin, true);
+    personHeadTop(g, o, x, y - 56 * s, s);
+    personFace(g, x, y - 56 * s, s);
   } else if (o.pose === 'child') {
     const ch = 46 * s;
     HH.line(g, x - 5 * s, y - 16 * s, x - 6 * s, y, pants, 6 * s);
     HH.line(g, x + 5 * s, y - 16 * s, x + 6 * s, y, pants, 6 * s);
+    HH.ellipse(g, x - 6 * s, y + 1 * s, 5 * s, 2.2 * s, '#2e2018');
+    HH.ellipse(g, x + 6 * s, y + 1 * s, 5 * s, 2.2 * s, '#2e2018');
     HH.box(g, x - 10 * s, y - ch + 12 * s, 20 * s, 20 * s, shirt);
-    HH.line(g, x + 10 * s, y - ch + 16 * s, x + 20 * s, y - ch + 4 * s, skin, 5 * s);
+    personArm(g, x + 10 * s, y - ch + 16 * s, x + 20 * s, y - ch + 4 * s, skin, s);
     HH.circle(g, x, y - ch, 9 * s, skin, true);
+    personHeadTop(g, o, x, y - ch, s * 0.85);
+    personFace(g, x, y - ch, s * 0.85);
     if (o.balloon) {
       const sway = Math.sin(t * 1.7 + (o.phase || 0)) * 4 * s;
       HH.line(g, x + 20 * s, y - ch + 4 * s, x + 26 * s + sway, y - ch - 26 * s, HH.INK, 1.5);
@@ -42,44 +93,46 @@ HH.paint.person = function person(g, o, t) {
     } else {
       HH.line(g, x - 6 * s, y - 26 * s, x - 7 * s, y, pants, 8 * s);
       HH.line(g, x + 6 * s, y - 26 * s, x + 7 * s, y, pants, 8 * s);
+      HH.ellipse(g, x - 7 * s, y + 1 * s, 5.5 * s, 2.4 * s, '#2e2018');
+      HH.ellipse(g, x + 7 * s, y + 1 * s, 5.5 * s, 2.4 * s, '#2e2018');
     }
     HH.box(g, x - 13 * s, y - h + 14 * s, 26 * s, 34 * s, shirt);
+    HH.tri(g, x - 6 * s, y - h + 14 * s, x + 6 * s, y - h + 14 * s, x, y - h + 23 * s, 'rgba(0,0,0,0.20)');
+    HH.rect(g, x - 13 * s, y - h + 44 * s, 26 * s, 4 * s, '#2e2018');
     if (o.pose === 'carry') {
-      HH.line(g, x - 13 * s, y - h + 22 * s, x - 22 * s, y - 30 * s, skin, 6 * s);
-      HH.line(g, x + 13 * s, y - h + 22 * s, x + 22 * s, y - 30 * s, skin, 6 * s);
+      personArm(g, x - 13 * s, y - h + 22 * s, x - 22 * s, y - 30 * s, skin, s);
+      personArm(g, x + 13 * s, y - h + 22 * s, x + 22 * s, y - 30 * s, skin, s);
       HH.poly(g, [[x - 20 * s, y - 30 * s], [x + 20 * s, y - 30 * s], [x + 15 * s, y - 14 * s], [x - 15 * s, y - 14 * s]], '#b98a4e', true);
       HH.circle(g, x - 8 * s, y - 32 * s, 6 * s, o.c3 || '#e2543e', true);
       HH.circle(g, x + 2 * s, y - 34 * s, 6 * s, o.c3 || '#e2543e', true);
       HH.circle(g, x + 11 * s, y - 32 * s, 6 * s, o.c3 || '#e2543e', true);
     } else if (o.pose === 'flag') {
-      HH.line(g, x - 13 * s, y - h + 22 * s, x - 20 * s, y - 34 * s, skin, 6 * s);
-      HH.line(g, x + 13 * s, y - h + 22 * s, x + 24 * s, y - h + 6 * s, skin, 6 * s);
+      personArm(g, x - 13 * s, y - h + 22 * s, x - 20 * s, y - 34 * s, skin, s);
+      personArm(g, x + 13 * s, y - h + 22 * s, x + 24 * s, y - h + 6 * s, skin, s);
       HH.line(g, x + 24 * s, y - h - 16 * s, x + 24 * s, y - h + 10 * s, '#6b4a2a', 3 * s);
       const wave = Math.sin(t * 5 + (o.phase || 0)) * 2 * s;
       HH.poly(g, [[x + 24 * s, y - h - 16 * s], [x + 46 * s, y - h - 12 * s + wave], [x + 24 * s, y - h - 4 * s]], o.c3 || '#3fa34d', true);
     } else if (o.pose === 'read') {
-      HH.line(g, x - 13 * s, y - h + 24 * s, x - 8 * s, y - 34 * s, skin, 6 * s);
-      HH.line(g, x + 13 * s, y - h + 24 * s, x + 8 * s, y - 34 * s, skin, 6 * s);
+      personArm(g, x - 13 * s, y - h + 24 * s, x - 8 * s, y - 34 * s, skin, s);
+      personArm(g, x + 13 * s, y - h + 24 * s, x + 8 * s, y - 34 * s, skin, s);
       HH.box(g, x - 14 * s, y - 42 * s, 28 * s, 18 * s, o.c3 || '#8c3b2e');
       HH.line(g, x, y - 42 * s, x, y - 24 * s, '#f5ecd7', 2 * s);
     } else if (o.pose === 'tool') {
-      HH.line(g, x - 13 * s, y - h + 22 * s, x - 20 * s, y - 34 * s, skin, 6 * s);
-      HH.line(g, x + 13 * s, y - h + 22 * s, x + 22 * s, y - 40 * s, skin, 6 * s);
+      personArm(g, x - 13 * s, y - h + 22 * s, x - 20 * s, y - 34 * s, skin, s);
+      personArm(g, x + 13 * s, y - h + 22 * s, x + 22 * s, y - 40 * s, skin, s);
       HH.line(g, x + 22 * s, y - 40 * s, x + 30 * s, y - 50 * s, '#9aa3ab', 4 * s);
       HH.circle(g, x + 31 * s, y - 51 * s, 4 * s, '#9aa3ab', true);
     } else {
-      HH.line(g, x - 13 * s, y - h + 22 * s, x - 20 * s, y - 34 * s, skin, 6 * s);
-      HH.line(g, x + 13 * s, y - h + 22 * s, x + 20 * s, y - 34 * s, skin, 6 * s);
+      personArm(g, x - 13 * s, y - h + 22 * s, x - 20 * s, y - 34 * s, skin, s);
+      personArm(g, x + 13 * s, y - h + 22 * s, x + 20 * s, y - 34 * s, skin, s);
     }
     HH.circle(g, x, y - h, 11 * s, skin, true);
-    if (o.hat) {
-      HH.ellipse(g, x, y - h - 6 * s, 16 * s, 5 * s, o.hat, true);
-      HH.box(g, x - 9 * s, y - h - 16 * s, 18 * s, 10 * s, o.hat);
-    }
+    personHeadTop(g, o, x, y - h, s);
     if (o.scarf) {
       HH.ellipse(g, x, y - h - 3 * s, 13 * s, 10 * s, o.scarf);
       HH.circle(g, x, y - h + 1 * s, 9 * s, skin);
     }
+    personFace(g, x, y - h + (o.scarf ? 1 * s : 0), s);
     if (o.glasses) {
       HH.circle(g, x - 5 * s, y - h, 4 * s, 'rgba(255,255,255,0.25)', true);
       HH.circle(g, x + 5 * s, y - h, 4 * s, 'rgba(255,255,255,0.25)', true);

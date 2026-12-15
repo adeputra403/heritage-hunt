@@ -151,3 +151,44 @@ HH.driftX = function driftX(base, t, speed, span) {
   const moved = (base + t * speed) % span;
   return moved < 0 ? moved + span : moved;
 };
+
+// A batik kawung band: gold rings and dots on dark brown, drawn along a
+// horizontal or vertical strip. The frame's margins carry it, so the
+// Indonesian theme reads before a single scene object does.
+HH.batikBand = function batikBand(g, x, y, w, h) {
+  HH.rect(g, x, y, w, h, '#3a2413');
+  const vertical = h > w;
+  const len = vertical ? h : w;
+  const mid = vertical ? x + w / 2 : y + h / 2;
+  const r = Math.min(w, h) * 0.34;
+  g.strokeStyle = 'rgba(232,201,138,0.9)';
+  g.lineWidth = 1.4;
+  for (let d = 9; d < len - 4; d += 17) {
+    const cx = vertical ? mid : x + d;
+    const cy = vertical ? y + d : mid;
+    g.beginPath();
+    g.arc(cx, cy, r, 0, Math.PI * 2);
+    g.stroke();
+    g.beginPath();
+    g.arc(cx, cy, 1.3, 0, Math.PI * 2);
+    g.fillStyle = '#e8c98a';
+    g.fill();
+    const dx = vertical ? mid : x + d + 8.5;
+    const dy = vertical ? y + d + 8.5 : mid;
+    if (d + 8.5 < len - 4) {
+      g.beginPath();
+      g.arc(dx, dy, 1.1, 0, Math.PI * 2);
+      g.fillStyle = 'rgba(201,168,106,0.75)';
+      g.fill();
+    }
+  }
+};
+
+HH.drawBatikFrame = function drawBatikFrame(g) {
+  const geo = HH.GEO;
+  HH.batikBand(g, 0, geo.hudH, geo.W, 10);
+  HH.batikBand(g, 0, geo.panelY + geo.panelH, geo.W, 10);
+  HH.batikBand(g, 2, geo.panelY, 10, geo.panelH);
+  HH.batikBand(g, 635, geo.panelY, 10, geo.panelH);
+  HH.batikBand(g, geo.W - 12, geo.panelY, 10, geo.panelH);
+};

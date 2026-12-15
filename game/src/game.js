@@ -204,6 +204,7 @@ HH.render = function render(g, st) {
     return;
   }
   HH.rect(g, 0, 0, HH.GEO.W, HH.GEO.H, '#241a10');
+  HH.drawBatikFrame(g);
   HH.drawHud(g, st);
   HH.drawPanel(g, st, 0);
   HH.drawPanel(g, st, 1);
