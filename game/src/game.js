@@ -22,6 +22,7 @@ HH.newState = function newState() {
     aim: { panel: 1, x: 308, y: 262 },
     penalty: null,
     floaters: [],
+    toast: null,
     progress: Array.from({ length: 8 }, () => [0, 0, 0]),
     lastStars: 0,
     lastBonus: 0,
@@ -46,6 +47,7 @@ HH.startHunt = function startHunt(st, sceneIdx, huntIdx) {
   st.hintId = null;
   st.penalty = null;
   st.floaters = [];
+  st.toast = null;
   st.screen = 'hunt';
 };
 
@@ -90,6 +92,7 @@ HH.markAt = function markAt(st, panel, px, py) {
       const points = 100 * HH.streakMult(st.run);
       st.huntScore += points;
       st.floaters.push({ panel, x: d.zone.x, y: d.zone.y - d.zone.r - 16, text: `+${points}`, until: st.t + 1.4 });
+      st.toast = { panel, text: d.label, points, until: st.t + 2.2 };
       if (st.hintId === d.id) st.hintId = null;
       HH.beep(st, 660 + st.run * 40, 0.12, 'triangle');
       if (st.found.size === st.hunt.diffs.length) HH.completeHunt(st);
@@ -137,6 +140,7 @@ HH.stepGame = function stepGame(st, dt) {
     }
   }
   st.floaters = st.floaters.filter((f) => f.until > st.t);
+  if (st.toast && st.toast.until <= st.t) st.toast = null;
   if (st.penalty && st.penalty.until <= st.t) st.penalty = null;
   if (st.hintId && st.hintUntil <= st.t) st.hintId = null;
 };
@@ -169,8 +173,13 @@ HH.drawPanel = function drawPanel(g, st, panel) {
     const fade = Math.max(0, Math.min(1, (st.penalty.until - st.t) / 1.1));
     HH.rect(g, 0, 0, geo.panelW, geo.panelH, `rgba(255,56,32,${(0.26 * fade).toFixed(3)})`);
   }
-  for (const d of st.hunt.diffs) {
-    if (st.found.has(d.id)) HH.drawFoundRing(g, d.zone.x, d.zone.y, d.zone.r);
+  let findNum = 0;
+  for (const id of st.found) {
+    const d = st.hunt.diffs.find((v) => v.id === id);
+    if (d) {
+      findNum += 1;
+      HH.drawFoundRing(g, d.zone.x, d.zone.y, d.zone.r, findNum);
+    }
   }
   if (st.hintId) {
     const d = st.hunt.diffs.find((v) => v.id === st.hintId);
@@ -180,6 +189,7 @@ HH.drawPanel = function drawPanel(g, st, panel) {
   for (const f of st.floaters) {
     if (f.panel === panel) HH.drawFloater(g, f.x, f.y - (f.until - st.t) * 6, f.text);
   }
+  if (st.toast && st.toast.panel === panel) HH.drawToast(g, st.toast);
   if (st.aim.panel === panel && st.screen === 'hunt') HH.drawAim(g, st.aim.x, st.aim.y);
   g.restore();
   const urgent = st.screen === 'hunt' && st.timeLeft < 20;

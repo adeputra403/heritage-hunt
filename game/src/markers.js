@@ -1,15 +1,16 @@
 // markers.js — everything drawn over the panels to show the hunt itself:
 // found rings, the pulsing hint ring, the keyboard aim cursor, wrong-click
-// penalty flashes and floating score text. The found ring is bright green
-// with a dark outline, a white inner line, a soft fill, a glow, an echo
-// ring and a check badge, so it reads as "correct" on every palette —
+// penalty flashes, floating score text and the named find toast. The found
+// ring is bright green with a dark outline, a white inner line, a soft
+// fill, a glow, an echo ring and a numbered badge, so it reads as
+// "correct" on every palette —
 // warm markets, cream walls and the green garden alike — and stays
 // trackable when the frame shrinks to judge size. The hint ring (dashed
 // white-cyan) and the aim cursor (white corner brackets) are shaped
 // differently on purpose, so the three markers can never be confused.
 window.HH = window.HH || {};
 
-HH.drawFoundRing = function drawFoundRing(g, x, y, r) {
+HH.drawFoundRing = function drawFoundRing(g, x, y, r, num) {
   const R = r + 2;
   // Soft green fill so the found object itself glows.
   g.beginPath();
@@ -53,25 +54,18 @@ HH.drawFoundRing = function drawFoundRing(g, x, y, r) {
   g.strokeStyle = 'rgba(255,255,255,0.9)';
   g.lineWidth = 1.5;
   g.stroke();
-  // Check badge at 1 o'clock on the ring.
+  // Numbered badge at 1 o'clock on the ring: the find's order, readable
+  // at judge size where a small check would shrink to a dot.
   const bx = x + Math.cos(-Math.PI / 3) * R;
   const by = y + Math.sin(-Math.PI / 3) * R;
   g.beginPath();
-  g.arc(bx, by, 8, 0, Math.PI * 2);
+  g.arc(bx, by, 10.5, 0, Math.PI * 2);
   g.fillStyle = '#2EE06B';
   g.fill();
   g.strokeStyle = '#2A1608';
-  g.lineWidth = 2;
-  g.stroke();
-  g.beginPath();
-  g.moveTo(bx - 4, by + 0.5);
-  g.lineTo(bx - 1.2, by + 3.2);
-  g.lineTo(bx + 4.2, by - 3);
-  g.strokeStyle = '#ffffff';
   g.lineWidth = 2.2;
-  g.lineCap = 'round';
-  g.lineJoin = 'round';
   g.stroke();
+  HH.text(g, String(num || ''), bx, by + 0.5, 13, '#ffffff', 'center', 800);
 };
 
 HH.drawHintRing = function drawHintRing(g, x, y, r, t) {
@@ -165,4 +159,34 @@ HH.drawPenalty = function drawPenalty(g, x, y, t) {
 
 HH.drawFloater = function drawFloater(g, x, y, str, color) {
   HH.textInk(g, str, x, y, 21, color || '#ffd83d');
+};
+
+// The named find toast: a pill at the panel's foot naming the difference
+// just found and its points, so the reward reads in a still frame.
+HH.drawToast = function drawToast(g, toast) {
+  const str = `${toast.text} · +${toast.points}`;
+  g.font = `800 16.5px ${HH.FONT}`;
+  const w = Math.min(560, g.measureText(str).width + 34);
+  const x = 308 - w / 2;
+  const y = HH.GEO.panelH - 46;
+  HH.rrect(g, x, y, w, 32, 10, 'rgba(36,26,16,0.9)');
+  g.strokeStyle = '#2EE06B';
+  g.lineWidth = 1.8;
+  g.beginPath();
+  g.roundRect(x, y, w, 32, 10);
+  g.stroke();
+  g.beginPath();
+  g.arc(x + 18, y + 16, 7, 0, Math.PI * 2);
+  g.fillStyle = '#2EE06B';
+  g.fill();
+  g.beginPath();
+  g.moveTo(x + 14.5, y + 16.5);
+  g.lineTo(x + 17, y + 19);
+  g.lineTo(x + 21.5, y + 13);
+  g.strokeStyle = '#ffffff';
+  g.lineWidth = 2;
+  g.lineCap = 'round';
+  g.lineJoin = 'round';
+  g.stroke();
+  HH.text(g, str, 308 + 10, y + 17, 16.5, '#f7f1de', 'center', 800);
 };

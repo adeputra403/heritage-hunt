@@ -22,6 +22,7 @@ HH.applyShot = function applyShot(st) {
     st.timeLeft = 49;
     st.hints = 2;
     st.floaters = [{ panel: 1, x: 262, y: 292, text: '+200', until: 999 }];
+    st.toast = { panel: 1, text: st.hunt.diffs.find((d) => d.id === 'lamp').label, points: 200, until: 999 };
     st.aim = { panel: 1, x: 120, y: 457 };
   } else if (shot === 'station') {
     st.progress[0] = [3, 3, 2];
@@ -34,6 +35,7 @@ HH.applyShot = function applyShot(st) {
     st.hints = 1;
     st.hintId = 'clock';
     st.hintUntil = 999;
+    st.toast = { panel: 1, text: st.hunt.diffs.find((d) => d.id === 'lampPost').label, points: 300, until: 999 };
     st.aim = { panel: 1, x: 308, y: 116 };
   } else if (shot === 'workshop') {
     st.progress[0] = [3, 3, 2];
