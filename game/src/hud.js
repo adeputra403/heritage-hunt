@@ -40,11 +40,13 @@ HH.drawHud = function drawHud(g, st) {
   HH.text(g, `Left: ${left} of ${total}`, 640, 20, 24, '#ffd83d', 'center', 800);
   HH.drawPips(g, 640 - (total * 17) / 2 + 6, 42, total, st.found.size, 6);
   const frac = Math.max(0, Math.min(1, st.timeLeft / scene.time));
-  const barW = 300;
+  const urgent = st.timeLeft < 20;
+  const barW = 430;
   const barX = 640 - barW / 2;
-  HH.rrect(g, barX, 52, barW, 9, 4, 'rgba(245,236,215,0.22)');
-  HH.rrect(g, barX, 52, barW * frac, 9, 4, frac > 0.5 ? '#7fb069' : frac > 0.25 ? '#f2b33d' : '#ff5040');
-  HH.text(g, `${Math.ceil(st.timeLeft)}s`, 640 + barW / 2 + 34, 56, 21, frac > 0.25 ? '#f7f1de' : '#ff8a7a', 'center', 800);
+  HH.rrect(g, barX, 50, barW, 11, 5, 'rgba(245,236,215,0.22)');
+  HH.rrect(g, barX, 50, barW * frac, 11, 5, urgent ? '#ff5040' : frac > 0.5 ? '#7fb069' : '#f2b33d');
+  const blinkOff = urgent && Math.floor(st.t * 2.4) % 2 === 1;
+  HH.text(g, `${Math.ceil(st.timeLeft)}s`, 640 + barW / 2 + 40, 54, 28, urgent ? (blinkOff ? '#7a2a20' : '#ff5040') : '#f7f1de', 'center', 800);
 
   HH.text(g, `Score ${st.totalScore + st.huntScore}`, 1006, 20, 21, '#f7f1de', 'center', 800);
   HH.text(g, `Streak ×${HH.streakMult(st.run)}`, 1006, 46, 18, '#ffb35c', 'center', 800);

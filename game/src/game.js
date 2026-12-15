@@ -178,8 +178,15 @@ HH.drawPanel = function drawPanel(g, st, panel) {
   }
   if (st.aim.panel === panel && st.screen === 'hunt') HH.drawAim(g, st.aim.x, st.aim.y);
   g.restore();
-  g.strokeStyle = st.aim.panel === panel && st.screen === 'hunt' ? '#ffd83d' : '#c9a86a';
-  g.lineWidth = st.aim.panel === panel && st.screen === 'hunt' ? 3.5 : 2;
+  const urgent = st.screen === 'hunt' && st.timeLeft < 20;
+  if (urgent) {
+    const pulse = 0.55 + 0.45 * Math.sin(st.t * 6);
+    g.strokeStyle = `rgba(255,64,40,${pulse.toFixed(3)})`;
+    g.lineWidth = 5;
+  } else {
+    g.strokeStyle = st.aim.panel === panel && st.screen === 'hunt' ? '#ffd83d' : '#c9a86a';
+    g.lineWidth = st.aim.panel === panel && st.screen === 'hunt' ? 3.5 : 2;
+  }
   g.beginPath();
   g.roundRect(ox, oy, geo.panelW, geo.panelH, 10);
   g.stroke();
