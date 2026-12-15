@@ -77,32 +77,44 @@ HH.drawStrip = function drawStrip(g, st, thumbs) {
     g.strokeStyle = active ? '#ffd83d' : 'rgba(201,168,106,0.55)';
     g.lineWidth = active ? 3.5 : 1.5;
     g.strokeRect(tx, ty, tw, th);
-    HH.text(g, HH.scenes[i].name, tx + tw / 2, ty + th - 9, 11.5, '#f7f1de', 'center', 800);
-    if (done === 3) {
-      HH.circle(g, tx + tw - 13, ty + 13, 10, '#3fa34d', true);
-      HH.text(g, '✓', tx + tw - 13, ty + 13, 13, '#ffffff', 'center', 800);
-    }
+    // Hunt progress dots live inside the thumbnail's top-left corner.
+    HH.rrect(g, tx + 4, ty + 4, 46, 15, 6, 'rgba(36,26,16,0.78)');
     for (let h = 0; h < 3; h += 1) {
-      const px = tx + tw / 2 - 16 + h * 16;
+      const px = tx + 13 + h * 14;
       g.beginPath();
-      g.arc(px, ty + th + 12, 5, 0, Math.PI * 2);
+      g.arc(px, ty + 11.5, 4.2, 0, Math.PI * 2);
       if (st.progress[i][h] > 0) {
         g.fillStyle = '#ffd83d';
         g.fill();
       } else if (active && h === st.huntIdx) {
         g.strokeStyle = '#ffd83d';
-        g.lineWidth = 2;
+        g.lineWidth = 1.8;
         g.stroke();
       } else {
-        g.strokeStyle = 'rgba(245,236,215,0.5)';
-        g.lineWidth = 1.5;
+        g.strokeStyle = 'rgba(245,236,215,0.65)';
+        g.lineWidth = 1.4;
         g.stroke();
       }
     }
+    if (done === 3) {
+      HH.circle(g, tx + tw - 13, ty + 13, 10, '#0F7A35', true);
+      HH.text(g, '✓', tx + tw - 13, ty + 13, 13, '#ffffff', 'center', 800);
+    }
+    // Scene name on a dark band so it reads over any thumbnail.
+    HH.rect(g, tx, ty + th - 19, tw, 19, 'rgba(36,26,16,0.84)');
+    HH.text(g, HH.scenes[i].name, tx + tw / 2, ty + th - 9.5, 12, '#f7f1de', 'center', 800);
   }
-  HH.text(g, '24 hunts', 1128, y + 24, 21, '#ffd83d', 'center', 800);
-  HH.text(g, '234 finds', 1128, y + 48, 15, '#e8dcc0', 'center', 700);
-  HH.text(g, 'Click or Arrows + Enter to mark · H hint · Tab switch panel · M map', 640, y + 94, 14.5, '#cbb98f', 'center', 700);
+  // Gold volume pill: the entry's scale in one glance.
+  HH.rrect(g, 1068, y + 10, 196, 50, 11, '#c9a86a');
+  g.strokeStyle = '#8a6a34';
+  g.lineWidth = 2;
+  g.beginPath();
+  g.roundRect(1068, y + 10, 196, 50, 11);
+  g.stroke();
+  HH.text(g, '8 SCENES · 24 HUNTS', 1166, y + 26, 15, '#3a2413', 'center', 800);
+  HH.text(g, '234 FINDS', 1166, y + 46, 15, '#3a2413', 'center', 800);
+  HH.text(g, 'Click or Arrows + Enter to mark · H hint · Tab switch panel · M map', 640, y + 86, 14.5, '#cbb98f', 'center', 700);
+  HH.batikBand(g, 0, y + HH.GEO.stripH - 8, HH.GEO.W, 8);
 };
 
 HH.drawStars = function drawStars(g, x, y, stars, s) {
