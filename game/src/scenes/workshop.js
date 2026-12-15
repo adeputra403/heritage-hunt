@@ -41,21 +41,6 @@ HH.scenes.push({
     HH.circle(g, 180, 298, 7, '#9aa3ab', true);
     HH.line(g, 205, 300, 205, 336, '#37474f', 5);
     HH.box(g, 199, 336, 12, 14, '#c93b2e');
-    // Pegboard of hand tools on the middle wall.
-    HH.box(g, 186, 176, 150, 104, '#b98a4e');
-    HH.box(g, 192, 182, 138, 92, '#cfa96a');
-    for (let gx = 202; gx < 324; gx += 14) {
-      for (let gy = 192; gy < 268; gy += 14) HH.circle(g, gx, gy, 1.3, 'rgba(90,60,30,0.55)');
-    }
-    HH.line(g, 212, 198, 212, 228, '#37474f', 4);
-    HH.circle(g, 212, 194, 5, '#37474f', true);
-    HH.box(g, 234, 194, 20, 9, '#6b4a2a');
-    HH.line(g, 244, 203, 244, 232, '#8a6238', 4);
-    HH.poly(g, [[266, 196], [292, 206], [292, 214], [266, 208]], '#9aa3ab', true);
-    HH.line(g, 306, 196, 306, 224, '#37474f', 3.5);
-    HH.box(g, 302, 224, 8, 14, '#c93b2e');
-    HH.line(g, 322, 198, 316, 224, '#37474f', 3.5);
-    HH.line(g, 322, 198, 328, 224, '#37474f', 3.5);
     // Wall calendar beside the oil shelf.
     HH.box(g, 24, 248, 42, 54, '#fdf8ea');
     HH.rect(g, 24, 248, 42, 12, '#c93b2e');
