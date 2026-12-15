@@ -41,6 +41,41 @@ HH.scenes.push({
     HH.circle(g, 180, 298, 7, '#9aa3ab', true);
     HH.line(g, 205, 300, 205, 336, '#37474f', 5);
     HH.box(g, 199, 336, 12, 14, '#c93b2e');
+    // Pegboard of hand tools on the middle wall.
+    HH.box(g, 186, 176, 150, 104, '#b98a4e');
+    HH.box(g, 192, 182, 138, 92, '#cfa96a');
+    for (let gx = 202; gx < 324; gx += 14) {
+      for (let gy = 192; gy < 268; gy += 14) HH.circle(g, gx, gy, 1.3, 'rgba(90,60,30,0.55)');
+    }
+    HH.line(g, 212, 198, 212, 228, '#37474f', 4);
+    HH.circle(g, 212, 194, 5, '#37474f', true);
+    HH.box(g, 234, 194, 20, 9, '#6b4a2a');
+    HH.line(g, 244, 203, 244, 232, '#8a6238', 4);
+    HH.poly(g, [[266, 196], [292, 206], [292, 214], [266, 208]], '#9aa3ab', true);
+    HH.line(g, 306, 196, 306, 224, '#37474f', 3.5);
+    HH.box(g, 302, 224, 8, 14, '#c93b2e');
+    HH.line(g, 322, 198, 316, 224, '#37474f', 3.5);
+    HH.line(g, 322, 198, 328, 224, '#37474f', 3.5);
+    // Wall calendar beside the oil shelf.
+    HH.box(g, 24, 248, 42, 54, '#fdf8ea');
+    HH.rect(g, 24, 248, 42, 12, '#c93b2e');
+    HH.text(g, '2026', 45, 254, 9, '#ffffff', 'center', 800);
+    for (let cx = 0; cx < 4; cx += 1) {
+      for (let cy = 0; cy < 3; cy += 1) HH.circle(g, 32 + cx * 9, 270 + cy * 10, 1.6, 'rgba(74,50,32,0.6)');
+    }
+    // "Ride safe" poster and a spare tyre hung by the window.
+    HH.box(g, 526, 94, 74, 94, '#37474f');
+    HH.box(g, 531, 99, 64, 84, '#fdf8ea');
+    HH.text(g, 'RIDE', 563, 118, 13, '#8c3b2e', 'center', 800, HH.SERIF);
+    HH.text(g, 'SAFE', 563, 134, 13, '#8c3b2e', 'center', 800, HH.SERIF);
+    HH.circle(g, 548, 163, 9, 'rgba(0,0,0,0)', true);
+    HH.circle(g, 578, 163, 9, 'rgba(0,0,0,0)', true);
+    HH.line(g, 548, 163, 561, 148, '#37474f', 3);
+    HH.line(g, 578, 163, 566, 148, '#37474f', 3);
+    HH.line(g, 561, 148, 570, 148, '#37474f', 3);
+    HH.line(g, 424, 64, 424, 80, '#6b4a2a', 3);
+    HH.circle(g, 424, 104, 24, '#37474f', true);
+    HH.circle(g, 424, 104, 13, '#e3d5bd', true);
   },
   objects: [
     { id: 'signWorkshop', kind: 'sign', x: 150, y: 225, text: 'REPAIR', w: 142, ts: 15, layer: 2 },
