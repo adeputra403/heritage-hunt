@@ -34,7 +34,7 @@ HH.applyShot = function applyShot(st) {
     st.hints = 1;
     st.hintId = 'clock';
     st.hintUntil = 999;
-    st.aim = { panel: 1, x: 308, y: 150 };
+    st.aim = { panel: 1, x: 308, y: 116 };
   } else if (shot === 'workshop') {
     st.progress[0] = [3, 3, 2];
     st.progress[1] = [2, 3, 3];
