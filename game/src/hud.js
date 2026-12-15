@@ -33,20 +33,20 @@ HH.drawHud = function drawHud(g, st) {
   const left = total - st.found.size;
   HH.rect(g, 0, 0, HH.GEO.W, HH.GEO.hudH, '#241a10');
   HH.batikBand(g, 0, HH.GEO.hudH - 8, HH.GEO.W, 8);
-  HH.text(g, 'HERITAGE HUNT', 18, 17, 15, '#c9a86a', 'left', 800);
-  HH.text(g, scene.name, 18, 44, 25, '#f7f1de', 'left', 800);
-  HH.text(g, `Scene ${st.sceneIdx + 1} of 8 · Hunt ${st.huntIdx + 1} of 3`, 300, 44, 16, '#e8dcc0', 'left', 700);
+  HH.text(g, 'HERITAGE HUNT', 18, 14, 15, '#c9a86a', 'left', 800);
+  HH.text(g, scene.name, 18, 42, 25, '#f7f1de', 'left', 800);
+  HH.text(g, `Scene ${st.sceneIdx + 1} of 8 · Hunt ${st.huntIdx + 1} of 3`, 300, 32, 16, '#e8dcc0', 'left', 700);
 
-  HH.text(g, `Left: ${left} of ${total}`, 640, 20, 24, '#ffd83d', 'center', 800);
-  HH.drawPips(g, 640 - (total * 17) / 2 + 6, 42, total, st.found.size, 6);
+  HH.text(g, `Left: ${left} of ${total}`, 640, 14, 24, '#ffd83d', 'center', 800);
+  HH.drawPips(g, 640 - (total * 15) / 2 + 5, 31, total, st.found.size, 5);
   const frac = Math.max(0, Math.min(1, st.timeLeft / scene.time));
   const urgent = st.timeLeft < 20;
   const barW = 430;
   const barX = 640 - barW / 2;
-  HH.rrect(g, barX, 47, barW, 10, 5, 'rgba(245,236,215,0.22)');
-  HH.rrect(g, barX, 47, barW * frac, 10, 5, urgent ? '#ff5040' : frac > 0.5 ? '#7fb069' : '#f2b33d');
+  HH.rrect(g, barX, 42, barW, 10, 5, 'rgba(245,236,215,0.22)');
+  HH.rrect(g, barX, 42, barW * frac, 10, 5, urgent ? '#ff5040' : frac > 0.5 ? '#7fb069' : '#f2b33d');
   const blinkOff = urgent && Math.floor(st.t * 2.4 + 0.5) % 2 === 1;
-  HH.text(g, `${Math.ceil(st.timeLeft)}s`, 640 + barW / 2 + 40, 51, 28, urgent ? (blinkOff ? '#7a2a20' : '#ff5040') : '#f7f1de', 'center', 800);
+  HH.text(g, `${Math.ceil(st.timeLeft)}s`, 640 + barW / 2 + 40, 43, 28, urgent ? (blinkOff ? '#7a2a20' : '#ff5040') : '#f7f1de', 'center', 800);
 
   HH.text(g, `Score ${st.totalScore + st.huntScore}`, 1006, 20, 21, '#f7f1de', 'center', 800);
   HH.text(g, `Streak ×${HH.streakMult(st.run)}`, 1006, 46, 18, '#ffb35c', 'center', 800);
