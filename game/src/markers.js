@@ -11,15 +11,17 @@
 window.HH = window.HH || {};
 
 HH.drawFoundRing = function drawFoundRing(g, x, y, r, num) {
-  const R = r + 2;
+  // Shrink to fit near panel edges so the base ring is never clipped.
+  const fit = Math.min(x - 8, HH.GEO.panelW - x - 8, y - 8, HH.GEO.panelH - y - 8);
+  const R = Math.max(18, Math.min(r + 2, fit));
   // Soft green fill so the found object itself glows.
   g.beginPath();
   g.arc(x, y, R, 0, Math.PI * 2);
-  g.fillStyle = 'rgba(46,224,107,0.28)';
+  g.fillStyle = 'rgba(46,224,107,0.14)';
   g.fill();
   // Static echo ring: the motion cue that still reads in a still frame.
   g.beginPath();
-  g.arc(x, y, R * 1.5, 0, Math.PI * 2);
+  g.arc(x, y, Math.min(R * 1.5, fit + 4), 0, Math.PI * 2);
   g.strokeStyle = 'rgba(46,224,107,0.35)';
   g.lineWidth = 2.5;
   g.stroke();
@@ -60,7 +62,7 @@ HH.drawFoundRing = function drawFoundRing(g, x, y, r, num) {
   const by = y + Math.sin(-Math.PI / 3) * R;
   g.beginPath();
   g.arc(bx, by, 10.5, 0, Math.PI * 2);
-  g.fillStyle = '#2EE06B';
+  g.fillStyle = '#0F7A35';
   g.fill();
   g.strokeStyle = '#2A1608';
   g.lineWidth = 2.2;
@@ -78,19 +80,11 @@ HH.drawHintRing = function drawHintRing(g, x, y, r, t) {
   g.stroke();
   g.beginPath();
   g.arc(x, y, R, 0, Math.PI * 2);
-  g.strokeStyle = '#35e0e6';
-  g.lineWidth = 4.5;
-  g.setLineDash([14, 8]);
-  g.stroke();
-  g.beginPath();
-  g.arc(x, y, R, 0, Math.PI * 2);
   g.strokeStyle = '#ffffff';
   g.lineWidth = 4.5;
   g.setLineDash([14, 8]);
-  g.lineDashOffset = 11;
   g.stroke();
   g.setLineDash([]);
-  g.lineDashOffset = 0;
   // Label pill above the ring, clamped inside the panel so it never
   // covers scene signage or slides off the frame.
   let ly = y - R - 12;
@@ -161,14 +155,15 @@ HH.drawFloater = function drawFloater(g, x, y, str, color) {
   HH.textInk(g, str, x, y, 21, color || '#ffd83d');
 };
 
-// The named find toast: a pill at the panel's foot naming the difference
-// just found and its points, so the reward reads in a still frame.
+// The named find toast: a pill at the panel's top naming the difference
+// just found and its points, so the reward reads in a still frame and
+// never covers a found ring at the panel's foot.
 HH.drawToast = function drawToast(g, toast) {
   const str = `${toast.text} · +${toast.points}`;
   g.font = `800 16.5px ${HH.FONT}`;
   const w = Math.min(560, g.measureText(str).width + 34);
   const x = 308 - w / 2;
-  const y = HH.GEO.panelH - 46;
+  const y = 12;
   HH.rrect(g, x, y, w, 32, 10, 'rgba(36,26,16,0.9)');
   g.strokeStyle = '#2EE06B';
   g.lineWidth = 1.8;
@@ -177,7 +172,7 @@ HH.drawToast = function drawToast(g, toast) {
   g.stroke();
   g.beginPath();
   g.arc(x + 18, y + 16, 7, 0, Math.PI * 2);
-  g.fillStyle = '#2EE06B';
+  g.fillStyle = '#0F7A35';
   g.fill();
   g.beginPath();
   g.moveTo(x + 14.5, y + 16.5);
