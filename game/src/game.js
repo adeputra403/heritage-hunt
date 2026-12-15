@@ -165,6 +165,10 @@ HH.drawPanel = function drawPanel(g, st, panel) {
   g.translate(ox, oy);
   const scene = HH.scenes[st.sceneIdx];
   HH.renderScene(g, scene, panel === 0 ? st.hunt.left : st.hunt.right, st.t);
+  if (st.penalty && st.penalty.panel === panel) {
+    const fade = Math.max(0, Math.min(1, (st.penalty.until - st.t) / 1.1));
+    HH.rect(g, 0, 0, geo.panelW, geo.panelH, `rgba(255,56,32,${(0.26 * fade).toFixed(3)})`);
+  }
   for (const d of st.hunt.diffs) {
     if (st.found.has(d.id)) HH.drawFoundRing(g, d.zone.x, d.zone.y, d.zone.r);
   }
